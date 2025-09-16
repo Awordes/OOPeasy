@@ -1,9 +1,18 @@
 #include <iostream>
+#include <string>
 
 using namespace std;
 
+class Animal {
+public:
+    void Say(string type, string voice) {
+        cout << type << " says " << voice << "!" << endl;
+    }
+};
+
 int main() {
-    cout << "Cat says Meow!" << endl; // Cat says Meow!
-    cout << "Dog says Woof!" << endl; // Dog says Woof!
+    Animal animal;
+    animal.Say("Cat", "Meow"); // Cat says Meow!
+    animal.Say("Dog", "Woof"); // Dog says Woof!
     return 0;
 }
