@@ -27,12 +27,20 @@ public:
     Cat() : Animal("Cat", "Meow") {}
 };
 
+void CallAnimal(Cat& cat) {
+    cat.Say();
+}
+
+void CallAnimal(Dog& dog) {
+    dog.Say();
+}
+
 int main() {
     Cat cat;
     Dog dog;
 
-    cat.Say(); // Cat says Meow!
-    dog.Say(); // Dog says Woof!
+    CallAnimal(cat); // Cat says Meow!
+    CallAnimal(dog); // Dog says Woof!
 
     return 0;
 }
