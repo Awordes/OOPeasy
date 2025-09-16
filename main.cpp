@@ -4,10 +4,11 @@
 using namespace std;
 
 class Animal {
-public:
+private:
     string Type;
     string Voice;
 
+public:
     Animal(string type, string voice)
         : Type(type), Voice(voice) {}
 
@@ -22,9 +23,6 @@ int main() {
 
     cat.Say(); // Cat says Meow!
     dog.Say(); // Dog says Woof!
-
-    dog.Voice = cat.Voice;
-    dog.Say(); // Dog says Meow! <ERROR!!!!>
 
     return 0;
 }
