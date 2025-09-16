@@ -5,14 +5,23 @@ using namespace std;
 
 class Animal {
 public:
-    void Say(string type, string voice) {
-        cout << type << " says " << voice << "!" << endl;
+    string Type;
+    string Voice;
+
+    Animal(string type, string voice)
+        : Type(type), Voice(voice) {}
+
+    void Say() {
+        cout << Type << " says " << Voice << "!" << endl;
     }
 };
 
 int main() {
-    Animal animal;
-    animal.Say("Cat", "Meow"); // Cat says Meow!
-    animal.Say("Dog", "Woof"); // Dog says Woof!
+    Animal cat("Cat", "Meow");
+    Animal dog("Dog", "Woof");
+
+    cat.Say(); // Cat says Meow!
+    dog.Say(); // Dog says Woof!
+
     return 0;
 }
