@@ -12,7 +12,7 @@ public:
     Animal(string type, string voice)
         : Type(type), Voice(voice) {}
 
-    void Say() {
+    virtual void Say() {
         cout << Type << " says " << Voice << "!" << endl;
     }
 };
@@ -27,6 +27,15 @@ public:
     Cat() : Animal("Cat", "Meow") {}
 };
 
+class Turtle : public Animal {
+public:
+    Turtle() : Animal("Turtle", "") {}
+
+    void Say() override {
+        cout << "<silence>" << endl;
+    }
+};
+
 void CallAnimal(Animal& animal) {
     animal.Say();
 }
@@ -34,9 +43,11 @@ void CallAnimal(Animal& animal) {
 int main() {
     Cat cat;
     Dog dog;
+    Turtle turtle;
 
     CallAnimal(cat); // Cat says Meow!
     CallAnimal(dog); // Dog says Woof!
+    CallAnimal(turtle); // <silence>
 
     return 0;
 }
