@@ -17,9 +17,19 @@ public:
     }
 };
 
+class Dog : public Animal {
+public:
+    Dog() : Animal("Dog", "Woof") {}
+};
+
+class Cat : public Animal {
+public:
+    Cat() : Animal("Cat", "Meow") {}
+};
+
 int main() {
-    Animal cat("Cat", "Meow");
-    Animal dog("Dog", "Woof");
+    Cat cat;
+    Dog dog;
 
     cat.Say(); // Cat says Meow!
     dog.Say(); // Dog says Woof!
